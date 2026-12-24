@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest an idea or improvement / Ötlet vagy fejlesztési javaslat
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case / Probléma vagy felhasználási eset
+      description: What are you trying to do, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution / Javasolt megoldás
+      description: How would you like Sync Pro to behave?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered / Egyéb megoldások
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / Terület
+      options:
+        - Compare / Összehasonlítás
+        - Mirror Sync / Tükör Szinkronizálás
+        - Duplicate finder / Duplikátum keresés
+        - UI / UX
+        - Localization / Nyelv
+        - Build / Packaging
+        - Other / Egyéb
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I would be willing to help implement this / Szívesen segítek a megvalósításban

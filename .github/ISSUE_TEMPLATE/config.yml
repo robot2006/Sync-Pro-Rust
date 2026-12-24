@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Releases / Kiadások
+    url: https://github.com/robot2006/Sync-Pro-Rust/releases/latest
+    about: Download the latest Windows build / Legújabb Windows build letöltése
+  - name: Contributing guide
+    url: https://github.com/robot2006/Sync-Pro-Rust/blob/main/CONTRIBUTING.md
+    about: How to contribute / Hogyan működj közre

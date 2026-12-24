@@ -1,0 +1,34 @@
+[package]
+name = "sync_pro_rust"
+version = "3.2.0"
+edition = "2021"
+build = "build.rs"
+description = "Sync Pro - Smart Sync Engine (Rust port)"
+
+[[bin]]
+name = "sync_pro_v3"
+path = "src/main.rs"
+
+[dependencies]
+egui = "0.34"
+eframe = { version = "0.34", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+blake2 = "0.10"
+hex = "0.4"
+rayon = "1"
+trash = "5"
+rfd = "0.17"
+filetime = "0.2"
+image = { version = "0.25", default-features = false, features = ["png"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+# panic="abort" TILOS: megöli a catch_unwind-ot (worker) és a panic-hookot.
+# Marad unwind, hogy a hibák error_log.txt-be kerüljenek release-ben is.
+panic = "unwind"
+strip = true

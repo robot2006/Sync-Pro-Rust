@@ -1,0 +1,18 @@
+# Build output
+/target
+
+# Local binaries and debug symbols (use Releases or build from source)
+/Sync Pro Rust.exe
+*.pdb
+*.rs.bk
+
+# Local runtime files
+error_log.txt
+syncpro.cfg
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,61 @@
+name: Bug report
+description: Report a problem with Sync Pro / Hibabejelentés
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please fill in as much detail as possible.
+        Köszönjük, hogy jelented a hibát! Kérünk, adj meg minél több részletet.
+  - type: input
+    id: version
+    attributes:
+      label: Sync Pro version / verzió
+      placeholder: "3.2.0 (or commit hash)"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode / Mód
+      options:
+        - Compare / Összehasonlítás
+        - Mirror Sync / Tükör Szinkronizálás
+        - Duplicate finder / Duplikátum keresés
+        - Other / Egyéb (UI, build, crash)
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened? / Mi történt?
+      description: A clear and concise description of the bug, including any error message.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Lépések a reprodukáláshoz
+      placeholder: |
+        1. Select source folder ...
+        2. Select target folder ...
+        3. Enable ...
+        4. Click START ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior / Elvárt viselkedés
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Napló
+      description: Relevant lines from the in-app log or from `error_log.txt` (remove any personal paths).
+      render: text
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2 x64"
