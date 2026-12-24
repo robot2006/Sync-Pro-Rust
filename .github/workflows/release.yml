@@ -36,10 +36,11 @@ jobs:
         shell: pwsh
         run: |
           $tag = "${{ github.ref_name }}"
-          New-Item -ItemType Directory -Force dist | Out-Null
+          New-Item -ItemType Directory -Force dist\docs | Out-Null
           Copy-Item "target\release\sync_pro_v3.exe" "dist\Sync Pro Rust.exe"
           Copy-Item README.md, LICENSE, THIRD_PARTY_NOTICES.md dist
-          Compress-Archive -Path "dist\Sync Pro Rust.exe", "dist\README.md", "dist\LICENSE", "dist\THIRD_PARTY_NOTICES.md" -DestinationPath "dist\Sync-Pro-Rust-$tag-windows-x64.zip" -Force
+          Copy-Item "docs\screenshot-en.png", "docs\screenshot-hu.png" "dist\docs"
+          Compress-Archive -Path "dist\Sync Pro Rust.exe", "dist\README.md", "dist\LICENSE", "dist\THIRD_PARTY_NOTICES.md", "dist\docs" -DestinationPath "dist\Sync-Pro-Rust-$tag-windows-x64.zip" -Force
           $hash = (Get-FileHash "dist\Sync Pro Rust.exe" -Algorithm SHA256).Hash.ToLower()
           "$hash  Sync Pro Rust.exe" | Set-Content "dist\SHA256SUMS.txt" -Encoding utf8
 
@@ -49,9 +50,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = "${{ github.ref_name }}"
-          gh release create $tag `
-            "dist\Sync-Pro-Rust-$tag-windows-x64.zip" `
-            "dist\Sync Pro Rust.exe" `
-            "dist\SHA256SUMS.txt" `
-            --title "Sync Pro $tag" `
-            --generate-notes
+          $assets = @(
+            "dist\Sync-Pro-Rust-$tag-windows-x64.zip",
+            "dist\Sync Pro Rust.exe",
+            "dist\SHA256SUMS.txt"
+          )
+          gh release view $tag --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag @assets --repo $env:GITHUB_REPOSITORY --clobber
+          } else {
+            gh release create $tag @assets --repo $env:GITHUB_REPOSITORY --title "Sync Pro $tag" --generate-notes
+          }

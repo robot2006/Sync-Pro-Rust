@@ -40,10 +40,11 @@ jobs:
       - name: Package Windows artifact
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force dist | Out-Null
+          New-Item -ItemType Directory -Force dist\docs | Out-Null
           Copy-Item "target\release\sync_pro_v3.exe" "dist\Sync Pro Rust.exe"
           Copy-Item README.md, LICENSE, THIRD_PARTY_NOTICES.md dist
-          Compress-Archive -Path "dist\Sync Pro Rust.exe", "dist\README.md", "dist\LICENSE", "dist\THIRD_PARTY_NOTICES.md" -DestinationPath "dist\Sync-Pro-Rust-windows-x64.zip" -Force
+          Copy-Item "docs\screenshot-en.png", "docs\screenshot-hu.png" "dist\docs"
+          Compress-Archive -Path "dist\Sync Pro Rust.exe", "dist\README.md", "dist\LICENSE", "dist\THIRD_PARTY_NOTICES.md", "dist\docs" -DestinationPath "dist\Sync-Pro-Rust-windows-x64.zip" -Force
           $hash = (Get-FileHash "dist\Sync Pro Rust.exe" -Algorithm SHA256).Hash.ToLower()
           "$hash  Sync Pro Rust.exe" | Set-Content "dist\SHA256SUMS.txt" -Encoding utf8
 
