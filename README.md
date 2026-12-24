@@ -16,11 +16,11 @@
 
 </div>
 
-![Sync Pro main window](docs/screenshot.png)
-
 ---
 
 ## English
+
+![Sync Pro main window — English UI](docs/screenshot-en.png)
 
 ### What is Sync Pro?
 
@@ -132,7 +132,7 @@ src/
   theme.rs     Dark cyborg theme and embedded fonts
 assets/        Bundled fonts (SIL OFL 1.1)
 build.rs       Embeds the Windows icon and version resources
-docs/          Screenshot and documentation assets
+docs/          Screenshots (English and Hungarian UI) and documentation assets
 .github/       CI, release workflow, issue templates
 ```
 
@@ -155,6 +155,8 @@ Sync Pro is released under the [MIT License](LICENSE). Bundled fonts are license
 ---
 
 ## Magyar
+
+![A Sync Pro főablaka — magyar felület](docs/screenshot-hu.png)
 
 ### Mi az a Sync Pro?
 
