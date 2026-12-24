@@ -32,6 +32,7 @@ fn new_hasher() -> Blake2bVar {
 
 /// `fast_hash(path, partial)`. Hibánál (megnyitás/olvasás) `None`-t ad,
 /// pontosan mint a Python try/except: return None.
+#[allow(dead_code)]
 pub fn fast_hash(path: &Path, partial: bool) -> Option<String> {
     let counter = AtomicU64::new(0);
     let stop = AtomicBool::new(false);

@@ -43,6 +43,7 @@ pub struct ResultRow {
     pub group_id: Option<String>,
 }
 
+#[allow(dead_code)]
 impl ResultRow {
     /// Igaz, ha ez egy csoport-fej (nem levél).
     pub fn is_group_header(&self) -> bool {

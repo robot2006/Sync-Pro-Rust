@@ -31,6 +31,7 @@ pub fn is_hidden(path: &Path) -> bool {
 /// majd átnevezzük, így félbemaradt másolás nem hagy félig kész célt.
 /// Readonly forrást/célt is kezel: a célról másolás előtt levesszük a
 /// readonly bitet, a végén pedig visszaállítjuk a forrás permission-jeit.
+#[allow(dead_code)]
 pub fn copy2(src: &Path, dst: &Path) -> std::io::Result<u64> {
     let counter = AtomicU64::new(0);
     let stop = AtomicBool::new(false);
